@@ -1,0 +1,51 @@
+.healthdetails{
+  background-color: #0a1613;
+  color: white;
+  margin-top: 100px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 20px;
+  min-height: calc(100dvh - 100px);
+  width: 50vw;
+
+      form {
+      display: flex;
+      flex-direction: column;
+      width: 100%;
+      gap: 15px;
+      div {
+        display: flex;
+        flex-direction: column;
+        width: 100%;
+        gap: 5px;
+        label {
+          font-size: 18px;
+        }
+        input, textarea {
+          width: 100%;
+          height: 40px;
+          border-radius: 12px;
+          outline: none;
+          border: 2px solid #142b25;
+          box-sizing: border-box;
+          padding: 5px 10px;
+          background: transparent;
+          color: white;
+        }
+
+        textarea{
+            
+          min-height: 100px;
+          resize: vertical;
+        }
+    }
+      }
+}
+
+@media (max-width:767px) {
+  .healthdetails{
+    width: 90vw;
+
+  }
+}

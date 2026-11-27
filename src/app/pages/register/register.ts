@@ -7,6 +7,7 @@ import {
   PLATFORM_ID,
   OnInit,
   signal,
+  Inject,
 } from '@angular/core';
 import { FormGroup, ReactiveFormsModule, FormControl, Validators } from '@angular/forms';
 import { isPlatformBrowser } from '@angular/common';
@@ -14,6 +15,8 @@ import intlTelInput from 'intl-tel-input';
 import { HttpClient, httpResource } from '@angular/common/http';
 import { firstValueFrom } from 'rxjs';
 import { Title } from '@angular/platform-browser';
+import { Postservice } from '../../services/post';
+import { Healthdetails } from '../healthdetails/healthdetails';
 
 export interface User {
   id: number;
@@ -24,17 +27,21 @@ export interface User {
 }
 
 @Component({
-  imports: [ReactiveFormsModule],
+  imports: [ReactiveFormsModule, Healthdetails],
   selector: 'app-register',
   styleUrl: './register.scss',
   templateUrl: './register.html',
 })
 export class Register implements AfterViewInit, OnInit {
-    constructor(private title: Title){
+    constructor(private title: Title) {
+
     this.title.setTitle("BioSync - Get Started")
   }
   private readonly platformId = inject(PLATFORM_ID);
   private http = inject(HttpClient);
+  private post=inject(Postservice);
+  progress=signal<1 | 2 | 3>(1);
+
   myform!: FormGroup;
   phoneerror: boolean | null = false;
   loading = signal(false);
@@ -46,6 +53,10 @@ export class Register implements AfterViewInit, OnInit {
 
   ngOnInit() {
     this.loading.set(false);
+
+    if(localStorage.getItem("user")){
+      this.progress.set(2)
+    }
     this.myform = new FormGroup({
       name: new FormControl('', {
         validators: [Validators.required, Validators.minLength(3)],
@@ -79,29 +90,21 @@ export class Register implements AfterViewInit, OnInit {
     this.submitError.set('');
     this.loading.set(true);
     try {
-      const user = await firstValueFrom(
-        this.http.get<any[]>('http://localhost:3000/users?_sort=-id'),
-      );
-      const lastid = user[0].id;
+      const lastid = 0;
       const id = Number(lastid) + 1;
       const rawname = this.myform.value.name;
       const name = this.totitlecase(rawname);
       const email = this.myform.value.email;
       const phone = this.myform.value.phone;
 
-      const body = {
-        id: id,
-        name: name,
-        email: email,
-        phone: phone,
-      };
-
-      const record = await firstValueFrom(this.http.post<any>('http://localhost:3000/users', body));
+      this.post.saveToStorage({id,name,email,phone})
+      this.progress.set(2);
       this.myform.reset();
       this.iti.setNumber("");
       this.phoneerror = false;
       this.myform.markAsUntouched();
       this.myform.markAsPristine();
+      console.log(this.progress)
 
     } catch (error) {
       console.log('save failed', error);

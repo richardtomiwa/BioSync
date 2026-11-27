@@ -44,21 +44,7 @@
       z-index: 0;
     }
 
-    div:nth-of-type(3) {
-      align-items: center;
-      p {
-        background-color: black;
-        color: white;
-      }
-    }
 
-    div:nth-of-type(2) {
-      align-items: center;
-      p {
-        background-color: black;
-        color: white;
-      }
-    }
     div {
       display: flex;
       flex-direction: column;
@@ -67,6 +53,11 @@
       position: relative;
       z-index: 1;
 
+      p.active{
+                background-color: lightgreen;
+
+        color: black;
+      }
       p {
         margin: 0 0 8px;
         padding: 10px;
@@ -75,9 +66,8 @@
         display: flex;
         justify-content: center;
         align-items: center;
-        background-color: lightgreen;
-
-        color: black;
+        background-color: black;
+        color: white;
         border-radius: 50%;
         z-index: 1;
         position: relative;

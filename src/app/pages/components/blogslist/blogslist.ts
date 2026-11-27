@@ -1,36 +1,68 @@
-import { Component, inject, Injector, OnInit, runInInjectionContext } from '@angular/core';
+import { Component, computed, inject, OnInit, signal} from '@angular/core';
 import { Postservice } from '../../../services/post';
-import { toSignal } from '@angular/core/rxjs-interop';
+import { RouterLink } from '@angular/router';
 
 @Component({
-  imports: [],
+  imports: [RouterLink],
   selector: 'app-blogslist',
   styleUrl: './blogslist.scss',
   templateUrl: './blogslist.html',
 })
-export class Blogslist implements OnInit {
-posts:any;
-currentpage=1;
-limit=10;
-total=0;
-totalpages=0;
-loading=false;
-
-private injector=inject(Injector)
-private postservice= inject(Postservice);
-
+export class Blogslist implements OnInit{
+blogs=inject(Postservice);
+posts=signal<any[]>([])
+raw=signal<any>([])
+total:any
+limit=10
+loading=signal<boolean>(true)
+page=signal<any>(1)
+totalpages=computed(()=> Math.ceil(this.total/this.limit));
+pagination= computed(()=> Array.from({length:this.totalpages()},(_, i)=>i) )
 
 ngOnInit(): void {
-  this.loadposts()
+
+this.loadposts()
+  
+
 }
 
-async loadposts(){
-this.loading=true;
-this.posts=runInInjectionContext( this.injector,()=> toSignal(this.postservice.getPosts(this.currentpage,this.limit), {initialValue:null}) )
+loadposts(){
+  this.blogs.getposts(this.limit, this.page()).subscribe((data)=>{
+    if(data){
+      console.log("hiiiiiii")
+    try {
 
+    this.raw.set(data)
+   this.total=Number(this.raw().headers.get('x-total-count'))
+    this.posts.set(data.body ?? [])
+    this.loading.set(false) 
+
+    if(this.posts().length>0){
 console.log(this.posts())
-console.log(this.posts()?.headers.get('X-Total-Count'))
+    }else{
+      console.log("Error: failed to load")
+    }
+    } catch (error) {
+      // console.log("Error"+error)
+      console.error("error", error)
+      this.loading.set(false)
+    }
+  }else{
+    console.log("Error: couldn't load posts")
+  }
+  })
 }
 
+gotopage(movepage:any){
+this.loading.set(true)
+this.page.set(movepage + 1)
+this.loadposts()
+scrollTo(0,-0)
+
+}
+
+nextpage(){
+  
+}
 
 }

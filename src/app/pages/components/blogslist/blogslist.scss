@@ -1,0 +1,14 @@
+@use "../navbar/navbar.scss" as *;
+
+section{
+        min-height: 100dvh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: start;
+
+    h2{
+        font-size: 18px;
+        font-family: $body;
+    }
+}

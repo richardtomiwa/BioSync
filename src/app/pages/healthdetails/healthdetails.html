@@ -1,0 +1,16 @@
+<section class="healthdetails">
+    <form action="" [formGroup]="healthdetails">
+        <div class="field">
+            <label for="bp"> Blood pressure</label>
+            <input type="text" name="bp" formControlName="bp">
+        </div>
+        <div class="field">
+            <label for="symptoms">Symptoms</label>
+            <textarea name="symptoms" id="symptoms" formControlName="symptoms">
+
+            </textarea>
+        </div>
+    </form>
+
+    <p>Live value: {{this.healthdetails.value | json}}</p>
+</section>

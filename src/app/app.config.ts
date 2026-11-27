@@ -1,7 +1,7 @@
 import { ApplicationConfig, provideBrowserGlobalErrorListeners } from '@angular/core';
-import { provideRouter, withInMemoryScrolling } from '@angular/router';
+import { provideRouter, withComponentInputBinding, withInMemoryScrolling } from '@angular/router';
 import { routes } from './app.routes';
-import { provideClientHydration } from '@angular/platform-browser';
+import { provideClientHydration, withHttpTransferCacheOptions } from '@angular/platform-browser';
 import { provideHttpClient,withInterceptors } from '@angular/common/http';
 
 export const appConfig: ApplicationConfig = {
@@ -10,8 +10,11 @@ export const appConfig: ApplicationConfig = {
     provideRouter(
       routes,
       withInMemoryScrolling({ scrollPositionRestoration: 'top' }),
+      withComponentInputBinding()
     ),
-    provideClientHydration(),
+    provideClientHydration(withHttpTransferCacheOptions({
+      includeHeaders:["x-total-count"]
+    }) ),
     provideHttpClient(),
   ]
 };

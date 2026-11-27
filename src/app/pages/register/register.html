@@ -5,11 +5,11 @@
   </div>
   <div class="progress">
     <div>
-      <p>1</p>
+      <p class="active" [class.active]="this.progress()===1">1</p>
       <span>Personal info</span>
     </div>
     <div>
-      <p>2</p>
+      <p [class.active]="this.progress()===2">2</p>
       <span>Health Details</span>
     </div>
     <div>
@@ -26,6 +26,7 @@
     </p>
   </div>
 
+  @if (this.progress()==1){
   <div class="formwrapper">
     <form [formGroup]="myform" method="POST" (ngSubmit)="onsubmit($event)">
       <fieldset class="form-fields" [disabled]="!isready()">
@@ -117,4 +118,9 @@
       </fieldset>
     </form>
   </div>
+} @else if (this.progress()==2){
+  <app-healthdetails></app-healthdetails>
+}
+
+
 </main>

@@ -1,0 +1,26 @@
+@use "../components/navbar/navbar.scss" as *;
+
+.notfound{
+    height: 100dvh;
+    max-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+
+    .illustration{
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        img{
+            width: 200px;
+            height: 200px;
+        }
+
+        p{
+            font-size: 28px;
+            font-family: $body;
+        }
+    }
+}
