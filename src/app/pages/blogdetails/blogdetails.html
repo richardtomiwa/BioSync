@@ -1,7 +1,10 @@
 <section>
 
   @if (blog(); as blog){
-    <h2>{{blog.id}}</h2>
+    <div class="post">
+    <h2>{{blog.title}}</h2>
+    <p>{{blog.body}}</p>
+    </div>
   }
 
 </section>

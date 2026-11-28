@@ -14,6 +14,7 @@ posts=signal<any[]>([])
 raw=signal<any>([])
 total:any
 limit=10
+loadingerror=signal<boolean>(false)
 loading=signal<boolean>(true)
 page=signal<any>(1)
 totalpages=computed(()=> Math.ceil(this.total/this.limit));
@@ -27,31 +28,32 @@ this.loadposts()
 }
 
 loadposts(){
-  this.blogs.getposts(this.limit, this.page()).subscribe((data)=>{
-    if(data){
-      console.log("hiiiiiii")
-    try {
+
+
+    this.loading.set(true)
+    this.loadingerror.set(false)
+      this.blogs.getposts(this.limit, this.page()).subscribe({
+        next: (data)=>{
 
     this.raw.set(data)
    this.total=Number(this.raw().headers.get('x-total-count'))
     this.posts.set(data.body ?? [])
-    this.loading.set(false) 
+this.loadingerror.set(false)
 
-    if(this.posts().length>0){
-console.log(this.posts())
-    }else{
-      console.log("Error: failed to load")
-    }
-    } catch (error) {
-      // console.log("Error"+error)
-      console.error("error", error)
-      this.loading.set(false)
-    }
-  }else{
-    console.log("Error: couldn't load posts")
+  
+  },
+  error:(error)=>{
+    console.error("Could not load posts", error.name)
+    this.loadingerror.set(true)
+    this.posts.set([]);
+    this.loading.set(false)
+  },
+  complete:()=>{
+    this.loading.set(false)
   }
   })
 }
+
 
 gotopage(movepage:any){
 this.loading.set(true)

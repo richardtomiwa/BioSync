@@ -1,7 +1,9 @@
+
+@if (loadingerror()==false){
 <section class="bloglist">
 
 @if (loading() === true){
-  <div class="post">
+  <div class="loading">
     <p>Loading...</p>
     </div>
   } @else {
@@ -12,11 +14,22 @@
     </div>
   }
 
-  <div class="pagination-wrapper">
+
+  }
+</section>
+
+  <div class="pagination">
 @for (pagin of pagination(); track pagin){
   <p (click)="gotopage(pagin)" >{{pagin + 1}}</p>
 
 }
 </div>
-  }
-</section>
+
+} @else {
+  <div class="error">
+    <img src="broken.svg" alt="">
+  <p>Could not load posts</p>
+  <button (click)="loadposts()">Retry</button>
+  </div>
+}
+
